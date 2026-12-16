@@ -15,7 +15,8 @@
         }
     },
     "require": {
-        "blitz-php/framework": "^1.0.0-rc"
+        "php": "^8.2",
+        "blitz-php/framework": "^1.0"
     },
     "require-dev": {
         "filp/whoops": "^2.15"
