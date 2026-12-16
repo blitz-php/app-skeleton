@@ -1,6 +1,15 @@
 <?php
 
+use App\Middlewares\EncryptCookies;
+use App\Middlewares\VerifyCsrfToken;
 use BlitzPHP\Http\MiddlewareQueue;
+use BlitzPHP\Middlewares\BodyParser;
+use BlitzPHP\Middlewares\Cors;
+use BlitzPHP\Middlewares\FileViewer;
+use BlitzPHP\Middlewares\ForceHTTPS;
+use BlitzPHP\Middlewares\PageCache;
+use BlitzPHP\Middlewares\PerformanceMetrics;
+use BlitzPHP\Middlewares\SecureHeaders;
 
 /**
  * ------------------------------------------------- -------------------------
@@ -15,18 +24,24 @@ return [
      * @var array<string, string>
      */
     'aliases' => [
-        'body-parser'   => \BlitzPHP\Middlewares\BodyParser::class,
-        'cors'          => \BlitzPHP\Middlewares\Cors::class,
-        'secureheaders' => \BlitzPHP\Middlewares\SecureHeaders::class,
+        'body-parser'    => BodyParser::class,
+        'csrf'           => VerifyCsrfToken::class,
+        'cors'           => Cors::class,
+        'encryptcookies' => EncryptCookies::class,
+        'fileviewer'     => FileViewer::class,           // Affichage des fichiers uploadés
+        'forcehttps'     => ForceHTTPS::class,           // Forcer les requêtes sécurisées globales
+        'performance'    => PerformanceMetrics::class,   // Mesures de performances
+        'pagecache'      => PageCache::class,            // Mise en cache des pages Web
+        'secureheaders'  => SecureHeaders::class,
     ],
 
     'groups' => [
         'api'   => [],
         'web'   => [
-            \App\Middlewares\VerifyCsrfToken::class,
-            \BlitzPHP\Middlewares\FileViewer::class, // Affichage des fichiers uploadés
-            \BlitzPHP\Middlewares\PerformanceMetrics::class, // Mesures de performances
-            \BlitzPHP\Middlewares\PageCache::class, // Mise en cache des pages Web
+            'csrf',
+            'fileviewer',
+            'pagecache',
+            'performance',
         ],
     ],
 
@@ -36,8 +51,8 @@ return [
      * @var array<string|Closure|class-string>
      */
     'globals' => [
-        \BlitzPHP\Middlewares\ForceHTTPS::class, // Forcer les requêtes sécurisées globales
-        \App\Middlewares\EncryptCookies::class,
+        'forcehttps',
+        'encryptcookies',
         'web',
     ],
 
@@ -46,7 +61,5 @@ return [
      * 
      * @var Closure
      */
-    'build' => function (MiddlewareQueue $queue) {
-        
-    },
+    'build' => function (MiddlewareQueue $queue) {},
 ];

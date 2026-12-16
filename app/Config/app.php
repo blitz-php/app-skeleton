@@ -13,6 +13,15 @@
 
 return [
     /*
+    | Nom de l'application
+    |
+    | Cette valeur est le nom de votre application. 
+	| Cette valeur est utilisée lorsque le framework doit placer le nom de l'application 
+	| dans une notification ou à un autre endroit requis par l'application ou ses paquets.
+    */
+    'name' => env('app.name', 'Application'),
+
+    /*
     | URL de votre racine dFramework. Il s'agira généralement de votre URL de base, AVEC une barre oblique à la fin : par exemple : http://example.com/
     |
     | AVERTISSEMENT : Vous DEVEZ définir cette valeur !
@@ -29,14 +38,18 @@ return [
     */
     'base_url' => env('app.baseURL', ''),
 
-    /*
-    | Nom de l'application
-    |
-    | Cette valeur est le nom de votre application. 
-	| Cette valeur est utilisée lorsque le framework doit placer le nom de l'application 
-	| dans une notification ou à un autre endroit requis par l'application ou ses paquets.
-    */
-    'name' => env('app.name', 'Application'),
+    /**
+     * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
+     * If you want to accept multiple Hostnames, set this.
+     *
+     * E.g.,
+     * When your site URL ($baseURL) is 'http://example.com/', and your site
+     * also accepts 'http://media.example.com/' and 'http://accounts.example.com/':
+     *     ['media.example.com', 'accounts.example.com']
+     *
+     * @var list<string>
+     */
+    'allowed_hostnames' => [],
 
     /*
     | Cette option permet d'ajouter un suffixe à toutes les URL générées par le framework
@@ -117,8 +130,10 @@ return [
      *
      * Le fuseau horaire par défaut qui sera utilisé dans votre application pour afficher
      * les dates avec l'assistant de date, et peuvent être récupérées via app_timezone()
+     * 
+     * @see https://www.php.net/manual/en/timezones.php pour la liste des timezones supportés par PHP.
      */
-    'timezone' => 'Africa/Douala',
+    'timezone' => 'UTC',
 
     /**
      * --------------------------------------------------------------- -------------------------
@@ -128,13 +143,13 @@ return [
      * Cela détermine quel jeu de caractères est utilisé par défaut dans diverses méthodes
      * qui nécessitent la fourniture d'un jeu de caractères.
      *
-     * Voir http://php.net/htmlspecialchars pour une liste des jeux de caractères pris en charge.
+     * @see http://php.net/htmlspecialchars pour une liste des jeux de caractères pris en charge.
      */
     'charset' => 'UTF-8',
 
     /**
      * --------------------------------------------------------------- -------------------------
-     * PROTOCOLE URI
+     * Forcage global des requêtes sécurisées
      * --------------------------------------------------------------- -------------------------
      *
      * Si vrai, cela forcera chaque demande faite à cette application à être
