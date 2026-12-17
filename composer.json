@@ -19,7 +19,7 @@
         "blitz-php/framework": "^1.0"
     },
     "require-dev": {
-        "blitz-php/spec": "^1.0",
+        "blitz-php/spec": "^1.1",
         "filp/whoops": "^2.15"
     },
     "scripts": {

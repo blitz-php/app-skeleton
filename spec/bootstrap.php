@@ -19,7 +19,7 @@ $_SERVER['ENVIRONMENT'] = 'testing';
 defined('ENVIRONMENT') || define('ENVIRONMENT', 'testing');
 defined('BLITZ_DEBUG') || define('BLITZ_DEBUG', true);
 
-$rootPath   = realpath(rtrim(getcwd(), '\\/ ')) . DIRECTORY_SEPARATOR;
+$rootPath   = realpath(__DIR__ . '/..') . DIRECTORY_SEPARATOR;
 $pathsFile  = $rootPath . 'app' . DIRECTORY_SEPARATOR . 'Config' . DIRECTORY_SEPARATOR . 'paths.php';
 $paths      = require $pathsFile;
 $vendorPath = realpath(rtrim($paths['composer'], '\\/ ')) . DIRECTORY_SEPARATOR;
