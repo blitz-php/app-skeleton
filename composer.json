@@ -19,9 +19,15 @@
         "blitz-php/framework": "^1.0"
     },
     "require-dev": {
+        "blitz-php/spec": "^1.0",
         "filp/whoops": "^2.15"
     },
     "scripts": {
+        "test": "spec",
+        "test:cov": [
+            "Composer\\Config::disableProcessTimeout",
+            "spec --coverage=3 --reporter=verbose"
+        ],
        "post-update-cmd": [
             "BlitzPHP\\Initializer\\ComposerScripts::postUpdate",
             "@php klinge publish"
@@ -32,6 +38,9 @@
         "post-create-project-cmd": [
             "@php klinge key:generate"
         ]
+    },
+    "scripts-descriptions": {
+        "test": "Exécute la suite de tests"
     },
     "config": {
         "optimize-autoloader": true,
